@@ -22,10 +22,59 @@ linux$ qemu-img resize FreeBSD-13.0-RELEASE-amd64.qcow2 20G
 linux$ qemu-system-x86_64 -m 1024 -hda FreeBSD-13.0-RELEASE-amd64.qcow2 -machine accel=kvm:tcg -cpu host
 ```
 
-2.a. Enable SSH
+2.a. Enable SSH and serial console
+
+```
+freebsd# echo 'console="comconsole"' >> /boot/loader.conf
+freebsd# echo 'sshd_enable="YES"' >> /etc/rc.conf
+```
 
 2.b. Resize root file system:
 https://gist.github.com/zg/38a3afa112ddf7de4912aafc249ec82f#resizing-and-growing-disks
+
+```shell
+root@freebsd:~ # gpart show
+=>       3  10552571  ada0  GPT  (20G) [CORRUPT]
+         3       127     1  freebsd-boot  (64K)
+       130     66584     2  efi  (33M)
+     66714   2097152     3  freebsd-swap  (1.0G)
+   2163866   8388708     4  freebsd-ufs  (4.0G)
+
+root@freebsd:~ # gpart recover ada0
+ada0 recovered
+
+root@freebsd:~ # gpart show
+=>       3  41943029  ada0  GPT  (20G)
+         3       127     1  freebsd-boot  (64K)
+       130     66584     2  efi  (33M)
+     66714   2097152     3  freebsd-swap  (1.0G)
+   2163866   8388708     4  freebsd-ufs  (4.0G)
+  10552574  31390458        - free -  (15G)
+
+root@freebsd:~ # gpart resize -i 4 ada0
+ada0p4 resized
+
+root@freebsd:~ # gpart show
+=>       3  41943029  ada0  GPT  (20G)
+         3       127     1  freebsd-boot  (64K)
+       130     66584     2  efi  (33M)
+     66714   2097152     3  freebsd-swap  (1.0G)
+   2163866  39779166     4  freebsd-ufs  (19G)
+
+root@freebsd:~ # growfs /
+Device is mounted read-write; resizing will result in temporary write suspension for /.
+It's strongly recommended to make a backup before growing the file system.
+OK to grow filesystem on /dev/gpt/rootfs, mounted on /, from 4.0GB to 19GB? [yes/no] yes
+super-block backups (for fsck_ffs -b #) at:
+ 8963328, 10243776, 11524224, 12804672, 14085120, 15365568, 16646016, 17926464, 19206912, 20487360, 21767808, 23048256, 24328704,
+ 25609152, 26889600, 28170048, 29450496, 30730944, 32011392, 33291840, 34572288, 35852736, 37133184, 38413632, 39694080
+
+root@freebsd:~ # df -h
+Filesystem         Size    Used   Avail Capacity  Mounted on
+/dev/gpt/rootfs     18G    3.2G     14G    19%    /
+devfs              1.0K    1.0K      0B   100%    /dev
+/dev/gpt/efiesp     32M    878K     31M     3%    /boot/efi
+```
 
 2.c. Build packetdrill in FreeBSD
 
