@@ -13,7 +13,7 @@ linux$ make install
 
 Find `x86_64-portbld-freebsd13.0-gdb` in `$HOME/usr/bin`.
 
-2. Run FreeBSD in QEMU
+2. Setup FreeBSD in QEMU
 
 ```shell
 linux$ wget https://download.freebsd.org/ftp/releases/VM-IMAGES/13.0-RELEASE/amd64/Latest/FreeBSD-13.0-RELEASE-amd64.qcow2.xz
@@ -27,6 +27,8 @@ linux$ qemu-system-x86_64 -m 1024 -hda FreeBSD-13.0-RELEASE-amd64.qcow2 -machine
 ```
 freebsd# echo 'console="comconsole"' >> /boot/loader.conf
 freebsd# echo 'sshd_enable="YES"' >> /etc/rc.conf
+freebsd# vi /etc/ssh/sshd_config  # enable root login
+freebsd# passwd  # change root password
 ```
 
 2.b. Resize root file system:
@@ -93,10 +95,11 @@ linux$ tar xf src.txz
 linux$ tar xf kernel-gdb.txz
 ```
 
-4. Restart QEMU with no acceleration
+4. Restart QEMU with no acceleration, no graphic
 
 ```shell
-linux$ qemu-system-x86_64 -m 1024 -hda FreeBSD-13.0-RELEASE-amd64.qcow2  -device virtio-net-pci,netdev=n0 -netdev tap,id=n0 -s
+linux$ qemu-system-x86_64 -m 1024 -hda FreeBSD-13.0-RELEASE-amd64.qcow2 -nographic -echr 17 \
+         -device virtio-net-pci,netdev=n0 -netdev tap,id=n0 -s
 ```
 
 ```shell
