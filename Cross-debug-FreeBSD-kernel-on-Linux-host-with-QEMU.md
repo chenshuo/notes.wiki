@@ -1,4 +1,4 @@
-## Debug stock FreeBSD kernel
+## Debug stock FreeBSD-13 kernel
 
 1. Build GDB from source
 
@@ -29,6 +29,9 @@ freebsd# echo 'console="comconsole"' >> /boot/loader.conf
 freebsd# echo 'sshd_enable="YES"' >> /etc/rc.conf
 freebsd# vi /etc/ssh/sshd_config  # enable root login
 freebsd# passwd  # change root password
+
+freebsd# uname -a
+FreeBSD freebsd 13.0-RELEASE FreeBSD 13.0-RELEASE #0 releng/13.0-n244733-ea31abc261f: Fri Apr  9 04:24:09 UTC 2021     root@releng1.nyi.freebsd.org:/usr/obj/usr/src/amd64.amd64/sys/GENERIC  amd64
 ```
 
 2.b. Resize root file system:
@@ -84,6 +87,8 @@ devfs              1.0K    1.0K      0B   100%    /dev
 freebsd# pkg install git bison vim-console
 freebsd# git clone https://github.com/nplab/packetdrill.git
 freebsd# ./configure && make
+freebsd# sysctl -w vm.old_mlock=1
+freebsd# echo "vm.old_mlock=1" >> /etc/sysctl.c
 ```
 
 3. Download FreeBSD source code and kernel.debug
@@ -143,6 +148,8 @@ Fortunately, FreeBSD kernel can be built with `-O0` (on Linux), and step through
 
 2. Cross build FreeBSD kernel on Linux, following steps in `usr/src/.github/workflows/cross-bootstrap-tools.yml`.
 
+https://docs.freebsd.org/en_US.ISO8859-1/books/handbook/kernelconfig-config.html
+
 ```shell
 linux$ cd usr/src
 linux$ mkdir ../build
@@ -150,7 +157,8 @@ linux$ export MAKEOBJDIRPREFIX=${PWD%/*}/build
 linux$ export EXTRA_BUILD_ARGS=--cross-bindir=/usr/lib/llvm-10/bin
 linux$ ./tools/build/make.py --debug $EXTRA_BUILD_ARGS TARGET=amd64 TARGET_ARCH=amd64 -n 
 linux$ ./tools/build/make.py --debug $EXTRA_BUILD_ARGS TARGET=amd64 TARGET_ARCH=amd64 kernel-toolchain -s -j4
-linux$ ./tools/build/make.py --debug $EXTRA_BUILD_ARGS TARGET=amd64 TARGET_ARCH=amd64 KERNCONF=GENERIC buildkernel -j4
+linux$ echo -e "include GENERIC\nident   DEBUG" > sys/amd64/conf/DEBUG
+linux$ ./tools/build/make.py --debug $EXTRA_BUILD_ARGS TARGET=amd64 TARGET_ARCH=amd64 KERNCONF=DEBUG buildkernel -j4
 ```
 
 After building, find `kernel`, `kernel.debug` and `*.ko` files in `../build`.
@@ -179,6 +187,11 @@ linux$ scp $(find . -name intpm.ko -type f) root@192.168.0.213:/boot/kernel.debu
 ```
 
 3.c. Reboot FreeBSD and boot `kernel.debug`.
+
+```shell
+freebsd# uname -a
+FreeBSD freebsd 13.0-RELEASE FreeBSD 13.0-RELEASE #1: Sun May  2 15:07:48 PDT 2021     kernel@linux:/home/kernel/freebsd/usr/build/home/kernel/freebsd/usr/src/amd64.amd64/sys/DEBUG  amd64
+```
 
 4. Debug `-O0` kernel from Linux
 
