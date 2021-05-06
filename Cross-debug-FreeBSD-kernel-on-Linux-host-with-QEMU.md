@@ -199,3 +199,30 @@ FreeBSD freebsd 13.0-RELEASE FreeBSD 13.0-RELEASE #1: Sun May  2 15:07:48 PDT 20
 linux$ ~/usr/bin/x86_64-portbld-freebsd13.0-gdb $(find . -name kernel.debug)
 (gdb) target remote :1234
 ```
+
+## Tune some kernel parameters before benchmarking on real hardware
+
+<https://fasterdata.es.net/host-tuning/freebsd/> suggests
+
+```text
+   # set to at least 16MB for 10GE hosts
+   kern.ipc.maxsockbuf=16777216
+   # set autotuning maximum to at least 16MB too
+   net.inet.tcp.sendbuf_max=16777216  
+   net.inet.tcp.recvbuf_max=16777216
+   # enable send/recv autotuning
+   net.inet.tcp.sendbuf_auto=1
+   net.inet.tcp.recvbuf_auto=1
+   # increase autotuning step size 
+   net.inet.tcp.sendbuf_inc=16384 
+   net.inet.tcp.recvbuf_inc=524288 
+   # set this on test/measurement hosts
+   net.inet.tcp.hostcache.expire=1
+   # Set congestion control algorithm to Cubic or HTCP
+   # Make sure the module is loaded at boot time - check loader.conf
+   # net.inet.tcp.cc.algorithm=cubic  
+   net.inet.tcp.cc.algorithm=htcp
+```
+
+More tunings: <https://calomel.org/freebsd_network_tuning.html>
+
