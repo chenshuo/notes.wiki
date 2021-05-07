@@ -1,13 +1,10 @@
-# 《Unix 传奇：历史与回忆》读后感
-
 本文作者陈硕，2020 年 9 月初稿，2021 年 5 月修订。首发于博客园：<https://www.cnblogs.com/Solstice/p/unix_bwk.html>
 
 Brian W. Kernighan 是一个伟大的技术作家，是所有编程技术图书作者的标杆之一，我买了他写的几乎所有书。在我的书架上专门有一格叫 Kernighan Classics。
 
 ![](https://img2020.cnblogs.com/blog/112777/202105/112777-20210505100924173-751692386.jpg)
 
-注意 Kernighan 中的 g 不发音，读音接近“柯尼汉”或“科尔尼汗”，不要读成“柯尼根”或“科尼格汗”，以下简称 bwk，三字母用户名是 Unix 先锋人物的殊荣 <https://youtu.be/Y4lDvkAFyps>。ps.
-[Edsger W. Dijkstra](https://en.wikipedia.org/wiki/Edsger_W._Dijkstra) 的名字也容易读错，j 不发音，应该读戴克斯特拉，不是迪杰斯特拉。
+注意 Kernighan 中的 g 不发音，读音接近“柯尼汉”或“科尔尼汗”，不要读成“柯尼根”或“科尼格汗”，以下简称 bwk，三字母用户名是 Unix 先锋人物的殊荣 <https://youtu.be/Y4lDvkAFyps>。ps. [Edsger W. Dijkstra](https://en.wikipedia.org/wiki/Edsger_W._Dijkstra) 的名字也容易读错，j 不发音，应该读戴克斯特拉，不是迪杰斯特拉。
 
 他近些年的新书我买的是 Kindle 电子版，以节约地盘。以下是我手上保存的纸版书（英文版多是工作以后从 Amazon 淘的旧书）：
 
@@ -17,7 +14,7 @@ Brian W. Kernighan 是一个伟大的技术作家，是所有编程技术图书�
 
 ![陈硕手上保存的 bwk 著作](https://img2020.cnblogs.com/blog/112777/202105/112777-20210505095043643-1653979837.jpg)
 
-bwk 的书大多与别人合作，他与 P. J. Plauger 和 Rob Pike 分别合作了两本书，参见图中左上角的两本和右下角的四本。右上角是著名的 K&R，9点钟方向的是 AWK，这两本书的合作者 D.M. Ritchie 和 A. V. Aho 都是拿了图灵奖的人。正中间那本《风格的要素/The Elements of Style》是[《英文写作指南》](https://book.douban.com/subject/2067435/)的原版，是它上面那本《编程风格的要素》致敬的对象。bwk 写的书都很薄，一般是 200 多不到 300 页，把问题讲得清楚透彻，不拖泥带水，也不四处开花。bwk 写的都是对读者有用的知识，我认为他有意识地控制书中呈现知识的深度，既不流于表面让人学不到有用的东西，也不钻牛角尖让人学些没用的东西。以他掌握的知识的深度和广度，能做到不蔓不枝需要很强的自制力。我自己有这个缺点，写东西容易东拉西扯，收不住思路，恨不得把自己知道的都抖楞出来。
+bwk 的书大多与别人合作，他与 P. J. Plauger 和 Rob Pike 分别合作了两本书，参见图中左上角的两本和右下角的四本。右上角是著名的 K&R，9点钟方向的是 AWK，这两本书的合作者 D.M. Ritchie 和 A. V. Aho 都是拿了图灵奖的人。正中间那本《风格的要素/The Elements of Style》是[《英文写作指南》](https://book.douban.com/subject/2067435/)的原版，是它上面那本《编程风格的要素》致敬的对象。bwk 写的书都很薄，一般是 200 多不到 300 页，把问题讲得清楚透彻，不拖泥带水，也不四处开花。bwk 写的都是对读者有用的知识，他很注意控制书中呈现的知识的深度，既不流于表面让人学不到有用的东西，也不钻牛角尖让人学些没用的东西。以他掌握的知识的深度和广度，能做到不蔓不枝需要很强的自制力。我自己有这个缺点，写东西容易东拉西扯，收不住思路，恨不得把自己知道的都抖楞出来。
 
 下排中间的是北大裘宗燕教授翻译的《程序设计实践》，这本书跟了我 20 年，是我上大学期间买的性价比最高的技术书，当时定价只有 20 元，却让大一刚学完了 C 语言和数据结构的我的编程能力提升了不止一个档次。读完这本书之后，我意识到认准作者和译者是挑到好书的不二法门，并从此记住了 Kernighan 这个不太常见的名字的拼法。这本书是裘宗燕老师向机械工业出版社引荐到国内的，他是国内屈指可数的维护堪误表的作译者之一 <https://www.math.pku.edu.cn/teachers/qiuzy/books/pop/pop-errata.htm>。
 
@@ -27,7 +24,7 @@ bwk 的书大多与别人合作，他与 P. J. Plauger 和 Rob Pike 分别合作
 
 [《Unix 传奇：历史与回忆》](https://book.douban.com/subject/35292726/) 是 bwk 2019 年的新作，回忆了 Unix 半个世纪的风雨历程，我 2020 年 1 月购得英文电子版，通读了一遍，9 月份机缘巧合做了中译本的审校，逐字阅读了韩磊的译本，乘着记忆尚未褪去，写一篇书评兼读后感。在谈这本书之前，让我先聊几句 Unix。Unix 的主要故事发生在上个世纪 70 ～ 90 年代，因此后文所有的“年代”都是二十世纪，不再赘述。
 
-## Unix 最初是“草根”操作系统
+# Unix 最初是“草根”操作系统
 
 > "UNIX is very simple, it just needs a genius to understand its simplicity."  --- Dennis Ritchie
 
@@ -59,7 +56,7 @@ PDP-7 长这个样子：
 
 甚至与目前大家对 Unix 的印象相悖，Unix 一开始也不是安全、可靠、高性能的代名词。1988 年世界上第一个通过因特网传播的计算机病毒 [Morris 蠕虫](https://en.wikipedia.org/wiki/Morris_worm) 感染了全球 1/10 的联网 BSD Unix 主机。Marshall Kirk McKusick 等人在 1984 年发表的经典论文《A Fast File System for UNIX》中提到，传统的 Unix V7 文件系统只能发挥 2% 的磁盘最大带宽，也就是 20KB/s，比软盘快不了多少。而他实现的 Berkeley 快速文件系统（FFS），提高了可靠性，还把性能提高了 10 倍以上，即便如此，也只发挥了 50% 磁盘带宽，有兴趣的读者可以听 [Dr. McKusick 自己讲这个故事](https://www.usenix.org/conference/fast15/technical-sessions/presentation/mckusick)。我还听说过一些商业 Unix 的段子，这里就暂且按下不表了。
 
-## Unix 早期历史
+# Unix 早期历史
 
 最早 PDP-7 上的 Unics 内核是 Ken 一个人写的，之后 dmr 加入一起开发了 PDP-11 上的 Unix，并同时负责 C 编译器的开发；可以说，早期的 Unix 内核是 Ken 和 dmr 的“二人转”，从 V4 到 V6 的内核源码有两个子目录，`ken` 和 `dmr`，分别存放二人各自维护的源文件。到了 V7 才根据功能划分——而非源码作者——组织内核源文件。
 
@@ -78,7 +75,7 @@ Unix 的诞生可以说是机缘巧合，在正确的时间出现在了正确的
 | 第 6 版 Unix PDP-11/70 | 1975-05 | 10,500 C 和 1,700 汇编 | 28KB | 《莱昂氏UNIX源代码分析》、日本人写的《Unix内核源码剖析》、国人写的《返璞归真——UNIX技术内幕》；MIT 的现代克隆 xv6。C 语言新增 long 类型。 |
 | PWB/Unix | 1977-07 | 10,000 C 和 1,000 汇编 | |  lex、make。C 语言新增 unsigned、union、typedef 关键字。|
 | 移植 Interdata 7/32 | 1978 | 9,000 C 和 3,200 汇编 | 52KB | 澳大利亚的卧龙岗大学把 v6 移植到了新的 32-bit 硬件平台。|
-| 第 7 版 Unix | 1979-01 | 17,000 C 和 2,100 汇编 | 51KB | 第一个便于移植的版本，awk、pcc、tar。C 语言新增short、enum 关键字。|
+| 第 7 版 Unix | 1979-01 | 17,000 C 和 2,100 汇编 | 51KB | 第一个便于移植的版本，awk、pcc、tar。C 语言新增 `short`、[`enum` 关键字](https://www.bell-labs.com/usr/dmr/www/cchanges.pdf)。|
 | 32V Unix | 1979-05 | 14,700 C 和 1,200 汇编 | 59KB | V7 首次移植到 VAX-11/780，但没有使用分页式虚拟内存。|
 | System III | 1980-06 | 17,800 C 和 1,600 汇编 | | 第一个有商业支持的版本 |
 
@@ -101,16 +98,16 @@ Unix 的诞生可以说是机缘巧合，在正确的时间出现在了正确的
 
 TCP/IP 也有类似的情况，Vinton Cerf 和 Robert Kahn 凭借在 1974 年设计了 TCP/IP 获得了 2004 年图灵奖，他们的论文《A Protocol for Packet Network Intercommunication》其实与后来 1981 年 9 月发布的 RFC 793 定稿在细节上有不小的出入，但首创分组交换网络上的可靠传输协议的成就属于他二位。 Bill Joy 于 1982 年左右在 4.2BSD Unix 上实现了第一个广为使用的 TCP/IP 协议栈，后来创建了 Sun 公司，成了亿万富翁。Van Jacobson 在 1988 年成功提出了 TCP 拥塞控制算法，解决了当年的大面积网络瘫痪问题，他于 2012 年成为 [Internet 名人堂](https://en.wikipedia.org/wiki/Internet_Hall_of_Fame) 的创始成员。后来，适合嵌入式系统的轻量级 TCP/IP 实现 lwIP 是 Adam Dunkels 2001 年的硕士论文。再往后到了 2020s，实现一个玩具级的 TCP/IP 已经降级为大学本科编程大作业的内容 <http://cs144.github.io>，我自己刷过一遍实验，感觉挺有收获的。当然 TCP 本身也在持续改进，2021 年的 RFC8985 提出了 RACK-TLP 丢包检测算法。
 
-### 参考资料
+## 参考资料
 
 这本《Unix 传奇：历史与回忆》当然是最好的参考文献，是当事人回忆的一手资料。另外也可交叉印证以下内容。
 
 * 维基百科：<https://en.wikipedia.org/wiki/History_of_Unix> 和 <https://en.wikipedia.org/wiki/Research_Unix>
 * 早期历史可看 dmr 亲自写的：<https://www.bell-labs.com/usr/dmr/www/hist.html>
-* 稍后几年的历史发展可以参考： <http://www.darwinsys.com/history/hist.html>
+* 稍后几年的历史发展可以参考：<http://www.darwinsys.com/history/hist.html>
 * Marshall Kirk McKusick 写了 Unix 在 Berkeley 的 20 年：<https://www.oreilly.com/openbook/opensources/book/kirkmck.html>
 
-## Unix 的遗产
+# Unix 的遗产
 
 上大学的时侯有一阵我对各种“底层实现”产生了比较浓厚的兴趣，但事实证明钻研古代 Unix 源码的性价比不高。我先是囫囵吞枣读了 CACM 1974 年那篇经典论文，然后不自量力试图去读《莱昂氏UNIX源代码分析》，结果只大致读懂了 malloc 和 printf 这两个基础库函数的实现，后面操作系统内核的实际内容由于缺乏对 PDP-11 的理解实在读不下去，只好半途而废。记得还从图书馆借阅过浙江大学胡希明老师编著的《Unix 结构分析》，这恐怕是全球惟一一本对 Unix System V 做源码分析的书（System V 至今没有正式开源）。第一部分文件系统的实现（一次间接、二次间接）还勉强能跟上，第二部分开始讲 VAX-11/780 上的内存管理，又让我放弃了。我认为一头扎进工业级的源码去学习是非常低效的，只能算是没有办法的办法。我大三暑假在 tuhs.org 上漫无目的地看 Unix 源代码，除了让我感叹 C 语言这么多年没啥变化之外，也没学到啥有用的知识，现在只记得有一处 C 语言的用法让我记忆犹新：位于 https://minnie.tuhs.org/cgi-bin/utree.pl?file=V7/usr/sys/sys/prf.c 的 `printn()` 函数，打印 b 进制的整数 n，其中最后一句是：
 
@@ -165,9 +162,9 @@ xv6 把 Unix v6 的系统调用从 50 来个精简到了 20 个，只要实现�
 
 2019 年 10 月，Bell Labs 搞了一个[庆祝 Unix 诞生 50 年的纪念活动](https://www.bell-labs.com/events-news/events/unix-50-event/)，视频：<https://youtu.be/l03CF9_078I>。注意 20:42 可以看到坐在观众席里的 C++ 之父 Bjarne Stroustrup，他后来上台讲了一段话。
 
-## 《Unix 传奇：历史与回忆》
+## 《Unix 传奇：历史与回忆》是一本有趣的闲书
 
-《Unix 传奇：历史与回忆》是一本有趣的闲书。它是故事书，想从中学习具体的 Unix 编程技术无异于缘木求鱼。它是面向非程序员的书，其中出现了 `void main()` 这样的谭浩强式 C 语言写法，但愿不要有人拿这当例子说明 `void main()` 是对的——“你看大名鼎鼎的 Kernighan 自己都这么写哦！”。这本书讲了很多人和事，历史总是不断重复的，书上的故事情节竟然也在自己身边发生着，让人不禁感叹太阳底下没有新鲜事。
+《Unix 传奇：历史与回忆》是一本故事书，想从中学习具体的 Unix 编程技术无异于缘木求鱼。它是面向非程序员的书，其中出现了 `void main()` 这样的谭浩强式 C 语言写法，但愿不要有人拿这当例子说明 `void main()` 是对的——“你看大名鼎鼎的 Kernighan 自己都这么写哦！”。这本书讲了很多人和事，历史总是不断重复的，书上的故事情节竟然也在自己身边发生着，让人不禁感叹太阳底下没有新鲜事。
 
 我看了 bwk 近几年的很多访谈，深深感觉他是一个很谦虚的人，有人这样评价：
 > Kernighan massively downplays his role in projects he's worked on, every single time.   --- <https://www.youtube.com/watch?v=O9upVbGSBFo&lc=UgylDUW5edZ_3h417XJ4AaABAg>
@@ -177,7 +174,7 @@ bwk 的个人主页只列了他写的书和教的课，连份像样的简历也�
 * bwk 是计算机科学家，他拿了普林斯顿的博士学位，从贝尔实验室退休之后回到普林斯顿当教授。他早年和 Shen Lin 合作写了关于图划分问题与旅行商问题的两篇经典论文。
 * Unix 这个名字是 bwk 给取的。
 * 合作设计了 awk 和 AMPL 语言。尽管写了 K&R 一书，但是 C 语言的设计和实现跟 bwk 没有关系，把 bwk 称为“C 语言之父”是不恰当的。[bwk 自己说过](https://www.linuxjournal.com/article/7035)：_BWK: I had no part in the birth of C, period. It's entirely Dennis Ritchie's work. I wrote a tutorial on how to use C for people at Bell Labs, and I twisted Dennis's arm into writing a book with me._
-* 写了很多文档和教程，为 Unix 的早期传播与推广做出了巨大贡献。包括 Troff 排版教程、eqn 排版教程、pic 排版教程、C 语言教程 （后来成了 K&R 一书）、Unix 操作教程（后来成了《Unix 编程环境》一书）等等。
+* 写了很多文档和教程，为 Unix 的早期传播与推广做出了巨大贡献。包括 Troff 排版教程、eqn 排版教程、pic 排版教程、[C 语言教程](https://www.bell-labs.com/usr/dmr/www/ctut.pdf) （后来扩展成了 K&R 一书的正文部分）、Unix 操作教程（后来成了《Unix 编程环境》一书）等等。请参考 1979 年 Unix 第 7 版的程序员手册第 2 卷：<https://s3.amazonaws.com/plan9-bell-labs/7thEdMan/bswv7.html>。
 * 写了早期 Unix 的许多应用程序，包括 cron、awk、eqn、pic、ditroff、m4  等等。
 * Adison-Wesley 出版社 Professional Computing 系列丛书的顾问编辑，这个系列包括了 W. Richard Stevens 的《APUE》《TCP/IP 详解》、Scott Meyers 的《Effective C++》、GoF 的《设计模式》等经典著作。
 * 2002 年入选美国国家工程院院士 (NAE)
