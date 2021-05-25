@@ -36,5 +36,16 @@ GRUB_TERMINAL=serial
 GRUB_SERIAL_COMMAND="serial --speed=115200 --unit=0 --word=8 --parity=no --stop=1"
 ```
 
+# Enable serial console in FreeBSD
+
+Add following lines to `/boot/loader.conf`:
+
+```
+boot_multicons="YES"
+boot_serial="YES"
+comconsole_speed="115200"
+console="comconsole,vidconsole"
+```
+
 # Reference
 * <https://hauweele.net/~gawen/blog/?p=2252>
