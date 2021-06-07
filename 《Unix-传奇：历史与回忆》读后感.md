@@ -96,6 +96,8 @@ Unix 的诞生可以说是机缘巧合，在正确的时间出现在了正确的
 
 当然，这里边要数 Ken 和 dmr 首创 Unix 的含金量最高，后面的跟风之作只能算 Unix-clone，毕竟模仿是最大的恭维。Ken 和 dmr 首次完成了用高级语言实现操作系统的创举，并“年纪轻轻”就获得了 1983 年的图灵奖（获奖的时候二人只有 40 岁出头，而在 40 岁之前获得图灵奖的目前只有 Donald Knuth 和 Robert Tarjan 两人）。在 Unix 之前，操作系统都是用汇编语言写的，针对特定硬件平台，不可移植，“拿高级语言写操作系统”会被当成疯子；在 Unix 之后，我不知道哪个主流操作系统（MS-DOS 除外）不是主要用 C 写的。可以说 Unix 重新定义了“操作系统”，就凭这一点就足以永载史册。
 
+TODO: C 语言的编译器也有类似的“降级”经历，从 dmr 的 cc （70 年代），Stephen C. Johnson 的 pcc （80 年代），Dave Hanson and Chris Fraser 的 lcc （90 年代），Fabrice Bellard 的 tcc （00 年代），Rui Ueyama 的 8cc （2010 年代）。
+
 TCP/IP 也有类似的情况，Vinton Cerf 和 Robert Kahn 凭借在 1974 年设计了 TCP/IP 获得了 2004 年图灵奖，他们的论文《A Protocol for Packet Network Intercommunication》其实与后来 1981 年 9 月发布的 RFC 793 定稿在细节上有不小的出入，但首创分组交换网络上的可靠传输协议的成就属于他二位。 Bill Joy 于 1982 年左右在 4.2BSD Unix 上实现了第一个广为使用的 TCP/IP 协议栈，后来创建了 Sun 公司，成了亿万富翁。Van Jacobson 在 1988 年成功提出了 TCP 拥塞控制算法，解决了当年的大面积网络瘫痪问题，他于 2012 年成为 [Internet 名人堂](https://en.wikipedia.org/wiki/Internet_Hall_of_Fame) 的创始成员。后来，适合嵌入式系统的轻量级 TCP/IP 实现 lwIP 是 Adam Dunkels 2001 年的硕士论文。再往后到了 2020s，实现一个玩具级的 TCP/IP 已经降级为大学本科编程大作业的内容 <http://cs144.github.io>，我自己刷过一遍实验，感觉挺有收获的。当然 TCP 本身也在持续改进，2021 年的 RFC8985 提出了 RACK-TLP 丢包检测算法。
 
 ## 参考资料
@@ -105,7 +107,8 @@ TCP/IP 也有类似的情况，Vinton Cerf 和 Robert Kahn 凭借在 1974 年设
 * 维基百科：<https://en.wikipedia.org/wiki/History_of_Unix> 和 <https://en.wikipedia.org/wiki/Research_Unix>
 * 早期历史可看 dmr 亲自写的：<https://www.bell-labs.com/usr/dmr/www/hist.html>
 * 稍后几年的历史发展可以参考：<http://www.darwinsys.com/history/hist.html>
-* Marshall Kirk McKusick 写了 Unix 在 Berkeley 的 20 年：<https://www.oreilly.com/openbook/opensources/book/kirkmck.html>
+* [Marshall Kirk McKusick](https://www.mckusick.com/) 写了 Unix 在 Berkeley 的 20 年：<https://www.oreilly.com/openbook/opensources/book/kirkmck.html>
+* [Diomidis Spinellis](https://www2.dmst.aueb.gr/dds/) 整理了 [A repository of Unix History and evolution](https://www2.dmst.aueb.gr/dds/pubs/jrnl/2016-EMPSE-unix-history/html/unix-history.html) 并发表了 [Evolution of the Unix System Architecture: An Exploratory Case Study](https://dx.doi.org/10.1109/TSE.2019.2892149)，演讲在 [FOSDEM'18](https://youtu.be/FbDebSinSQo)。
 
 # Unix 的遗产
 
